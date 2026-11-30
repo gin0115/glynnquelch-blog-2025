@@ -110,3 +110,19 @@ Tags: personal, portfolio, blog, custom-colors, custom-header, custom-logo, cust
         display: none !important;
     }
 }
+
+
+/* The PinkCrab sites at the top of the footer (functions.php, glynnquelch2025_footer_sites) */
+
+.gq-footer-sites {
+    padding-top: 1.5rem;
+}
+
+.gq-footer-sites__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
