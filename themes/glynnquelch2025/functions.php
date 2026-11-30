@@ -166,6 +166,27 @@ function glynnquelch2025_enqueue_gwolle_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'glynnquelch2025_enqueue_gwolle_styles' );
 
+/**
+ * Links to the three PinkCrab sites, at the top of the footer (before Yuki's footer rows, priority 10).
+ */
+function glynnquelch2025_footer_sites() {
+	$sites = array(
+		array( 'https://pinkcrab.co.uk', 'PinkCrab', __( 'our UK WordPress developers', 'glynnquelch2025' ) ),
+		array( 'https://receptionist.pinkcrab.co.uk/', 'PinkCrab Receptionist', __( 'our AI powered phone receptionist', 'glynnquelch2025' ) ),
+		array( 'https://in-a-box.online', 'In a Box', __( 'our AI assistant for small business', 'glynnquelch2025' ) ),
+	);
+	?>
+	<div class="gq-footer-sites container mx-auto px-gutter">
+		<ul class="gq-footer-sites__list">
+			<?php foreach ( $sites as list( $url, $name, $what ) ) : ?>
+				<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a>, <?php echo esc_html( $what ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+	<?php
+}
+add_action( 'yuki_action_footer', 'glynnquelch2025_footer_sites', 5 );
+
 // Require customizer options.
 require_once GQ2025_PATH . 'customizer.php';
 // Require starter content options.
